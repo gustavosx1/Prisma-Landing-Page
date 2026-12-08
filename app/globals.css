@@ -156,7 +156,7 @@ html { scrollbar-color: var(--line) var(--background); }
 .topic-card__link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Both slides and headlines stay in flow, including at enlarged text sizes. */
-.featured-carousel { margin-bottom: 24px; }
+.featured-carousel { margin-bottom: 8px; }
 .featured-carousel__track { display: grid; }
 .featured-topic { position: relative; display: flex; grid-area: 1 / 1; align-items: flex-end; min-width: 0; min-height: 280px; overflow: hidden; isolation: isolate; border-radius: 20px; background: #100d18; color: #fff; text-decoration: none; visibility: hidden; opacity: 0; pointer-events: none; }
 .featured-topic--active { visibility: visible; opacity: 1; pointer-events: auto; }
@@ -165,7 +165,7 @@ html { scrollbar-color: var(--line) var(--background); }
 .featured-topic__content { display: grid; width: min(740px, 100%); gap: 8px; padding: 24px; }
 .featured-topic__category, .featured-topic__date { color: #fff; font-size: 12px; font-weight: 500; }
 .featured-topic__tag { display: inline-flex; width: fit-content; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / 16%); color: #fff; font-size: 12px; font-weight: 500; }
-.featured-topic__content strong { color: #fff; font-size: clamp(22px, 2.5vw, 28px); font-weight: 600; letter-spacing: -.4px; line-height: 1.25; overflow-wrap: anywhere; }
+.featured-topic__content strong { margin-top: 4px; color: #fff; font-size: clamp(22px, 2.5vw, 28px); font-weight: 600; letter-spacing: -.4px; line-height: 1.25; overflow-wrap: anywhere; }
 .featured-topic__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: #fff; font-size: 14px; line-height: 1.6; }
 .featured-topic__mobile-text { display: none; }
 .featured-topic__action { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: #fff; font-size: 14px; font-weight: 500; }
@@ -258,7 +258,7 @@ html { scrollbar-color: var(--line) var(--background); }
 .topic-section-heading .topic-comparison-heading { width: fit-content; padding: 8px 12px; border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; background: var(--secondary); color: var(--ink); font-size: 14px; font-weight: 500; letter-spacing: 0; line-height: 1.6; }
 .topic-comparison-heading span { color: var(--primary-dark); }
 .topic-comparison-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.topics-ordering .topics-sort { margin-bottom: 8px; }
+.topics-ordering .topics-sort { margin: 0 0 8px; }
 .topics-ordering__note { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .topic-section-heading > p { max-width: 70ch; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .topic-coverage { margin-top: 20px; }

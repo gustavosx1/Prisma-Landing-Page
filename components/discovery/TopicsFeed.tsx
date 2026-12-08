@@ -330,14 +330,6 @@ export function TopicsFeed() {
         {state === "empty" && <div className="discovery-state">{activeQuery ? `Nenhum tópico encontrado para “${activeQuery}”.` : "Ainda não há tópicos publicados. Volte em breve."}</div>}
         {state === "ready" && topics.length > 0 && visibleTopics.length === 0 && <div className="discovery-state">Nenhum tópico nesta categoria por enquanto. Escolha outro tema para continuar explorando...</div>}
 
-        {visibleTopics.length > 1 && <div className="topics-ordering">
-          <div className="topics-sort" role="group" aria-label="Ordenar notícias">
-            <button type="button" aria-pressed={sort === "latest"} onClick={() => changeSort("latest")}>Mais recentes</button>
-            <button type="button" aria-pressed={sort === "coverage"} onClick={() => changeSort("coverage")}>Mais cobertura</button>
-          </div>
-          <p className="topics-ordering__note" role="status">{sort === "coverage" ? "Maior número de matérias primeiro" : "Publicações mais recentes primeiro"} · tópicos carregados</p>
-        </div>}
-
         {featuredTopic && <section className="featured-carousel" aria-label="Tópicos em destaque" aria-roledescription="carrossel">
           <div ref={carouselTrack} className="featured-carousel__track" onScroll={(event) => {
             const track = event.currentTarget;
@@ -368,6 +360,14 @@ export function TopicsFeed() {
             <button type="button" aria-label="Próximo tópico" onClick={() => setFeaturedIndex((index) => (index + 1) % carouselTopics.length)}><ArrowRight size={17} aria-hidden="true" /></button>
           </div>}
         </section>}
+
+        {visibleTopics.length > 1 && <div className="topics-ordering">
+          <div className="topics-sort" role="group" aria-label="Ordenar notícias">
+            <button type="button" aria-pressed={sort === "latest"} onClick={() => changeSort("latest")}>Mais recentes</button>
+            <button type="button" aria-pressed={sort === "coverage"} onClick={() => changeSort("coverage")}>Mais cobertura</button>
+          </div>
+          <p className="topics-ordering__note" role="status">{sort === "coverage" ? "Maior número de matérias primeiro" : "Publicações mais recentes primeiro"} · tópicos carregados</p>
+        </div>}
 
         {regularTopics.length > 0 && (
           <div className="discovery-grid" aria-live="polite">
