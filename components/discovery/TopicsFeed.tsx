@@ -342,10 +342,14 @@ export function TopicsFeed() {
               <NewsImage className="featured-topic__image" src={topic.imageUrl} fallback="/fallback-banner.png" priority={index === 0} />
               <span className="featured-topic__veil" aria-hidden="true" />
               <span className="featured-topic__content">
-                <span className="featured-topic__category">{topic.categories[0] || "Notícias"}</span>
+                <span className="featured-topic__heading">
+                  <span className="featured-topic__meta">
+                    <span className="featured-topic__category">{topic.categories[0] || "Notícias"}</span>
+                    <time className="featured-topic__date" dateTime={topic.publishedAt ?? undefined}>{relativeTime(topic.publishedAt)}</time>
+                  </span>
+                  <strong><span className="featured-topic__desktop-text">{summaryPreview(topic.title, 120)}</span><span className="featured-topic__mobile-text">{summaryPreview(topic.title, 70)}</span></strong>
+                </span>
                 {hasMultiplePerspectives(topic.perspectiveCounts) && <span className="featured-topic__tag"><Sparkles size={14} aria-hidden="true" /> Em perspectiva</span>}
-                <time className="featured-topic__date" dateTime={topic.publishedAt ?? undefined}>{relativeTime(topic.publishedAt)}</time>
-                <strong><span className="featured-topic__desktop-text">{summaryPreview(topic.title, 120)}</span><span className="featured-topic__mobile-text">{summaryPreview(topic.title, 70)}</span></strong>
                 <span className="featured-topic__summary"><span className="featured-topic__desktop-text">{summaryPreview(topic.summary || "Leia e compare as principais perspectivas sobre este assunto.")}</span><span className="featured-topic__mobile-text">{summaryPreview(topic.summary || "Leia e compare as principais perspectivas sobre este assunto.", 75)}</span></span>
                 <SpectrumRuler counts={topic.perspectiveCounts} showLabels={false} />
                 <span className="featured-topic__action">Ler cobertura completa <ArrowRight size={17} aria-hidden="true" /></span>
